@@ -8,6 +8,8 @@ public class CollectibleManager : MonoBehaviour
     private int nbCollectibleTotal; // Total number of collectible existing
     private int nbCollectibleAcquired; // Total number of collectible acquired by the player
 
+    public TextMeshProUGUI  text; // The displayed text
+
     // Start is called before the first frame update
     void Start()
     {
@@ -17,7 +19,7 @@ public class CollectibleManager : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        text.text = $"Collectible: {nbCollectibleAcquired}/{nbCollectibleTotal}";
     }
 
     // Register an existing collectibled
