@@ -8,10 +8,13 @@ public class Collectible : MonoBehaviour
     public GameObject player;
     public CollectibleManager CollectibleManager;
 
+    public bool isCollectible = true;
+
     // Start is called before the first frame update
     void Start()
     {
-        CollectibleManager?.AddCollectible();
+        if (isCollectible)
+            CollectibleManager?.AddCollectible();
     }
 
     // Update is called once per frame
@@ -23,7 +26,7 @@ public class Collectible : MonoBehaviour
     // If the player touch the collectible, call the callback
     private void OnTriggerEnter(Collider other)
     {
-        if(other.gameObject.name == player.gameObject.name)
+        if(isCollectible && other.gameObject.name == player.gameObject.name)
         {
             CollectibleManager?.AcquireCollectible();
             this.gameObject.SetActive(false);
