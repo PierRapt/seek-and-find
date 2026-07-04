@@ -15,9 +15,6 @@ public class PlayerMovment : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody>();
-        // Fix X and Z rotations to avoid player falling
-        rb.constraints = RigidbodyConstraints.FreezeRotationX |
-                 RigidbodyConstraints.FreezeRotationZ;
     }
 
     // Update is called once per frame
