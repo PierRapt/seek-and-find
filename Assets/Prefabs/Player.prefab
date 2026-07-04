@@ -519,7 +519,7 @@ GameObject:
   - component: {fileID: 5090488066147491639}
   - component: {fileID: 2345186975150462372}
   - component: {fileID: 774840390932385239}
-  - component: {fileID: 6189499573940406296}
+  - component: {fileID: 408483671376852314}
   - component: {fileID: 338068614956372356}
   m_Layer: 0
   m_Name: Player
@@ -575,7 +575,7 @@ MonoBehaviour:
   movementSpeed: 5
   rotationSpeed: 100
   jumpForce: 4
---- !u!65 &6189499573940406296
+--- !u!65 &408483671376852314
 BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -583,7 +583,7 @@ BoxCollider:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 5090488066147491635}
   m_Material: {fileID: 0}
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_Enabled: 1
   serializedVersion: 2
   m_Size: {x: 0.6, y: 1, z: 0.6}
