@@ -9,7 +9,6 @@ public class PlayerMovment : MonoBehaviour
     public float jumpForce = 1; // Use custom speed to adapt the player jump.
 
     private Rigidbody rb;
-    private bool isJumpButtonPressed = false;
 
     // Start is called before the first frame update
     void Start()
@@ -40,14 +39,8 @@ public class PlayerMovment : MonoBehaviour
         if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.Q))
             turn = -1f;
         
-        if (Input.GetKey(KeyCode.Space) && PlayerState.Instance != null && !PlayerState.Instance.isJumping && !isJumpButtonPressed)
-        {
-            isJumpButtonPressed = true;
+        if (Input.GetKeyDown(KeyCode.Space) && PlayerState.Instance != null && !PlayerState.Instance.isJumping)
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-        }  
-
-        if(!Input.GetKey(KeyCode.Space) && isJumpButtonPressed)
-            isJumpButtonPressed = false;
 
         rb.MovePosition(
             rb.position +
