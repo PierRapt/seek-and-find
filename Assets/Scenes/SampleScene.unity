@@ -211,6 +211,22 @@ PrefabInstance:
   m_Modification:
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 503093468471067482, guid: a1f14ff137d68df4da2965a4cd718c08, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1221673632304348185, guid: a1f14ff137d68df4da2965a4cd718c08, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1221673632747885390, guid: a1f14ff137d68df4da2965a4cd718c08, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4850389977861694456, guid: a1f14ff137d68df4da2965a4cd718c08, type: 3}
+      propertyPath: nextSceneName
+      value: Niveau 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5352737687855253772, guid: a1f14ff137d68df4da2965a4cd718c08, type: 3}
       propertyPath: m_RootOrder
       value: 0

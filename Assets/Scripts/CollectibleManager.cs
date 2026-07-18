@@ -9,17 +9,28 @@ public class CollectibleManager : MonoBehaviour
     private int nbCollectibleAcquired; // Total number of collectible acquired by the player
 
     public TextMeshProUGUI  text; // The displayed text
+    [SerializeField] private GameObject LevelCompletedWindow;
 
     // Start is called before the first frame update
     void Start()
     {
-        
+        LevelCompletedWindow.SetActive(false);
     }
 
     // Update is called once per frame
     void Update()
     {
         text.text = $"Collectible: {nbCollectibleAcquired}/{nbCollectibleTotal}";
+
+        // Level completed
+        if (nbCollectibleAcquired == nbCollectibleTotal)
+        {
+            LevelCompletedWindow.SetActive(true);
+
+            // Set Time.timeScale to 0 to pause gameplay
+            Time.timeScale = 0;
+        }
+        else Time.timeScale = 1;
     }
 
     // Register an existing collectibled
