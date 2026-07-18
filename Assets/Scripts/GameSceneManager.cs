@@ -30,7 +30,7 @@ public class GameSceneManager : MonoBehaviour
     // Replay the current scene
     public void ResetCurrentScene()
     {
-        StartCoroutine(LoadYourAsyncScene(SceneManager.GetActiveScene().name));
+        LoadScene(SceneManager.GetActiveScene().name);
     }
 
     // Play the next scene
@@ -39,7 +39,13 @@ public class GameSceneManager : MonoBehaviour
         // Play the next scene only if set
         if (!IsNextSceneSet()) return;
 
-        StartCoroutine(LoadYourAsyncScene(nextSceneName));
+        LoadScene(nextSceneName);
+    }
+
+    // Load a scene
+    public void LoadScene(string sceneName)
+    {
+        StartCoroutine(LoadYourAsyncScene(sceneName));
     }
 
     // Asyncronously load a scene

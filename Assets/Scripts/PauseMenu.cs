@@ -5,6 +5,7 @@ using UnityEngine;
 public class PauseMenu : MonoBehaviour
 {
     public bool isPaused; // Flag to track pause state
+    public string HomeSceneName;
     [SerializeField] private GameObject pauseMenu; // Hold the actual Menu object (panel)
 
     private void Awake() {
@@ -46,8 +47,14 @@ public class PauseMenu : MonoBehaviour
         pauseMenu.SetActive(false);
     }
 
-    public void ExitGame()
+    public void ReturnHome()
     {
-        Application.Quit();
+        if (GameSceneManager.Instance == null)
+        {
+            Debug.LogWarning("GameSceneManager instance is null !");
+        }
+        else {
+            GameSceneManager.Instance.LoadScene(HomeSceneName);
+        }
     }
 }
