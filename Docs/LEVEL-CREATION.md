@@ -25,3 +25,17 @@ You can construct the level as you want with planes, cubes, ect.
 In the object Hierarchy, right click on the prefab **Collectible** `Create Empty Parent` that you will rename as **Collectible**. This parent will hold every collectibles you place.
 
 Now, each collectible you want to add, just copy-paste the base one in the parent, and place it in the scene.
+
+## Add next scene
+
+In the object Hierarchy, open `Level_Basis/SceneManager`. In the `Game Scene Manager` add the level scene name you want next in **Next Scene Name**.
+
+## Update the menu
+
+Open the scene `MainMenu`. Add the prefeb `Level Selection template` in `LevelSelection/Levels`. Rename it with a comprehensive name (like **Level 1**).
+
+Open the prefab root you just renamed. In the `Level Selection` add the level scene associated in **Level Name**.
+
+In the prefab root you just renamed, go into `Button/Text (TMP)`. In the **Text Input**, put the level name you want to be displayed on screen.
+
+Select the prefab root you just renamed. Move it on the screen so it have a nice place.
