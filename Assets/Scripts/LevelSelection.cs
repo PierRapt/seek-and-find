@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 public class LevelSelection : MonoBehaviour
 {
-    public string LevelName;
+    public int LevelID;
     [SerializeField] private Image ValidateImage;
 
     // Update is called once per frame
@@ -17,7 +17,7 @@ public class LevelSelection : MonoBehaviour
             return;
         }
         
-        if (GameSceneManager.Instance.nextSceneName == LevelName)
+        if (GameSceneManager.Instance.GetCurrentLevelID() == LevelID)
             ValidateImage.gameObject.SetActive(true);
         else    
             ValidateImage.gameObject.SetActive(false);
@@ -31,6 +31,6 @@ public class LevelSelection : MonoBehaviour
             return;
         }
 
-        GameSceneManager.Instance.nextSceneName = LevelName;
+        GameSceneManager.Instance.currentLevelID = LevelID;
     }
 }

@@ -7,7 +7,13 @@ public class GameSceneManager : MonoBehaviour
 {
     public static GameSceneManager Instance { get; private set; }
 
-    public string nextSceneName = "";
+    private GameState gameState;
+
+    [SerializeField] private List<string> levels;
+
+    private bool hasNextScene = false;
+
+    public int? currentLevelID;
 
     // Called at beggining
     // Setup the singleton pattern
@@ -20,26 +26,111 @@ public class GameSceneManager : MonoBehaviour
         }
 
         Instance = this;
+        DontDestroyOnLoad(gameObject);
+
+        LoadGameState();
+
+        if (gameState != null) currentLevelID = gameState.lastLevel;
+    }
+
+    private void Update() {
+        Debug.Log($"Current level ID : {currentLevelID}");
+    }
+
+    // Load the game state from memory. If no load found, create a default one.
+    private void LoadGameState()
+    {
+        if (JsonSaveManager.Exists("save.dat"))
+        {
+            gameState = JsonSaveManager.Load<GameState>("save.dat");
+        }
+        else
+        {
+            if (levels.Count == 0)
+            {
+                Debug.Log("No level entered");
+                return;
+            }
+            gameState = new GameState
+            {
+                lastLevel = 0
+            };
+            SaveGameState();
+        }
+    }
+
+    // Save game state in memory.
+    private void SaveGameState()
+    {
+        if (gameState == null) return;
+        JsonSaveManager.Save("save.dat", gameState);
+    }
+
+    // Increment the level to the next one.
+    public void SetNextScene()
+    {
+        if (currentLevelID == null) return;
+
+        // If no next scene, keep the current one
+        if (currentLevelID >= levels.Count -1) 
+        {
+            hasNextScene = false;
+            return;
+        }
+        hasNextScene = true;
+
+        // If we complete the last level, we set to the next one and save
+        if (currentLevelID == gameState.lastLevel)
+        {
+            gameState.lastLevel++;
+            SaveGameState();
+        }
+        currentLevelID++;
     }
 
     public bool IsNextSceneSet()
     {
-        return nextSceneName != "";
+        return hasNextScene;
+    }
+
+    // Return the current level ID.
+    public int GetCurrentLevelID()
+    {
+        return currentLevelID != null ? currentLevelID.Value : -1;
     }
 
     // Replay the current scene
     public void ResetCurrentScene()
     {
-        LoadScene(SceneManager.GetActiveScene().name);
+        PlayPreviousScene();
     }
 
     // Play the next scene
     public void PlayNextScene() 
     {
-        // Play the next scene only if set
-        if (!IsNextSceneSet()) return;
+        if (currentLevelID == null) return;
 
-        LoadScene(nextSceneName);
+        LoadScene(currentLevelID.Value);
+    }
+
+    // Play the previous scene
+    public void PlayPreviousScene() 
+    {
+        // Play the previous scene only if set
+        if (currentLevelID == null || currentLevelID == 0) return;
+
+        LoadScene(currentLevelID.Value - 1);
+    }
+
+    // Load a scene
+    public void LoadScene(int sceneID)
+    {
+        currentLevelID = sceneID;
+        // Scene 0 is menu, so set to last playable scene
+        if (currentLevelID == 0) currentLevelID = gameState.lastLevel;
+
+        string sceneName = levels[sceneID];
+        StartCoroutine(LoadYourAsyncScene(sceneName));
     }
 
     // Load a scene

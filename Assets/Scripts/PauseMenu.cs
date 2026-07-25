@@ -54,7 +54,7 @@ public class PauseMenu : MonoBehaviour
             Debug.LogWarning("GameSceneManager instance is null !");
         }
         else {
-            GameSceneManager.Instance.LoadScene(HomeSceneName);
+            GameSceneManager.Instance.LoadScene(0);
         }
     }
 }

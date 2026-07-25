@@ -25,6 +25,8 @@ public class CollectibleManager : MonoBehaviour
         // Level completed
         if (nbCollectibleAcquired == nbCollectibleTotal)
         {
+            if (GameSceneManager.Instance != null)
+                GameSceneManager.Instance.SetNextScene();
             LevelCompletedWindow.SetActive(true);
 
             // Set Time.timeScale to 0 to pause gameplay
