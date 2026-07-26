@@ -34,10 +34,6 @@ public class GameSceneManager : MonoBehaviour
         if (gameState != null) currentLevelID = gameState.lastLevel;
     }
 
-    private void Update() {
-        Debug.Log($"Current level ID : {currentLevelID}");
-    }
-
     // Retrieve the scene list from the buld settings
     private void LoadScenes()
     {
@@ -67,7 +63,7 @@ public class GameSceneManager : MonoBehaviour
             }
             gameState = new GameState
             {
-                lastLevel = 0
+                lastLevel = 1
             };
             SaveGameState();
         }
@@ -86,7 +82,7 @@ public class GameSceneManager : MonoBehaviour
         if (currentLevelID == null) return;
 
         // If no next scene, keep the current one
-        if (currentLevelID >= levels.Count -1) 
+        if (currentLevelID >= levels.Count - 1) 
         {
             hasNextScene = false;
             return;
@@ -99,7 +95,6 @@ public class GameSceneManager : MonoBehaviour
             gameState.lastLevel++;
             SaveGameState();
         }
-        currentLevelID++;
     }
 
     public bool IsNextSceneSet()
@@ -113,14 +108,16 @@ public class GameSceneManager : MonoBehaviour
         return currentLevelID != null ? currentLevelID.Value : -1;
     }
 
-    // Replay the current scene
-    public void ResetCurrentScene()
+    // Play the next scene
+    public void PlayNextScene() 
     {
-        PlayPreviousScene();
+        if (currentLevelID == null || !IsNextSceneSet()) return;
+
+        LoadScene(currentLevelID.Value + 1);
     }
 
     // Play the next scene
-    public void PlayNextScene() 
+    public void PlayCurrentScene() 
     {
         if (currentLevelID == null) return;
 
@@ -140,6 +137,7 @@ public class GameSceneManager : MonoBehaviour
     public void LoadScene(int sceneID)
     {
         currentLevelID = sceneID;
+
         // Scene 0 is menu, so set to last playable scene
         if (currentLevelID == 0) currentLevelID = gameState.lastLevel;
 

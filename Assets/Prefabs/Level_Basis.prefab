@@ -44,7 +44,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bffc2351c5abcef4f9950529a45848e6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  levels: []
 --- !u!1 &5352737687855253773
 GameObject:
   m_ObjectHideFlags: 0
@@ -517,7 +516,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6648212870432861539, guid: 89591518b928e1c49beca7230758e0a7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ResetCurrentScene
+      value: PlayCurrentScene
       objectReference: {fileID: 0}
     - target: {fileID: 6648212870432861539, guid: 89591518b928e1c49beca7230758e0a7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName

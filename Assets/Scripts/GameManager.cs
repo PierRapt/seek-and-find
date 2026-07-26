@@ -11,11 +11,11 @@ public class GameManager : MonoBehaviour
     }
 
     // Replay the current scene
-    public void ResetCurrentScene()
+    public void PlayCurrentScene()
     {
         if (GameSceneManager.Instance == null) return;
 
-        GameSceneManager.Instance.ResetCurrentScene();
+        GameSceneManager.Instance.PlayCurrentScene();
     }
 
     // Play the next scene
