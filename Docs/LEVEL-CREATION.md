@@ -26,15 +26,15 @@ In the object Hierarchy, right click on the prefab **Collectible** `Create Empty
 
 Now, each collectible you want to add, just copy-paste the base one in the parent, and place it in the scene.
 
-## Add next scene
+## Add the scene to the game
 
-In the object Hierarchy, open `Level_Basis/SceneManager`. In the `Game Scene Manager` add the level scene name you want next in **Next Scene Name**.
+Go into `File/Build Settings...`. You will see a list of scenes. Press **Add Open Scenes**, it will add your scene to the list. Place it in the right order (first the main menu, then the levels in order). For all the scene ID changed, update it also in the menu (see below)
 
 ## Update the menu
 
 Open the scene `MainMenu`. Add the prefeb `Level Selection template` in `LevelSelection/Levels`. Rename it with a comprehensive name (like **Level 1**).
 
-Open the prefab root you just renamed. In the `Level Selection` add the level scene associated in **Level Name**.
+Open the prefab root you just renamed. In the `Level Selection` add the level scene ID associated in **Level ID**.
 
 In the prefab root you just renamed, go into `Button/Text (TMP)`. In the **Text Input**, put the level name you want to be displayed on screen.
 
