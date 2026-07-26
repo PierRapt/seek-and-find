@@ -108,6 +108,12 @@ public class GameSceneManager : MonoBehaviour
         return currentLevelID != null ? currentLevelID.Value : -1;
     }
 
+    // Return the last available level ID.
+    public int GetLastLevelID()
+    {
+        return gameState != null ? gameState.lastLevel : -1;
+    }
+
     // Play the next scene
     public void PlayNextScene() 
     {
