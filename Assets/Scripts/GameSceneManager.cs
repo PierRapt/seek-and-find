@@ -9,7 +9,7 @@ public class GameSceneManager : MonoBehaviour
 
     private GameState gameState;
 
-    [SerializeField] private List<string> levels;
+    private List<string> levels = new List<string>();
 
     private bool hasNextScene = false;
 
@@ -28,6 +28,7 @@ public class GameSceneManager : MonoBehaviour
         Instance = this;
         DontDestroyOnLoad(gameObject);
 
+        LoadScenes();
         LoadGameState();
 
         if (gameState != null) currentLevelID = gameState.lastLevel;
@@ -35,6 +36,19 @@ public class GameSceneManager : MonoBehaviour
 
     private void Update() {
         Debug.Log($"Current level ID : {currentLevelID}");
+    }
+
+    // Retrieve the scene list from the buld settings
+    private void LoadScenes()
+    {
+        levels.Clear();
+        int count = SceneManager.sceneCountInBuildSettings;
+
+        for (int i = 0; i < count; i++)
+        {
+            string path = SceneUtility.GetScenePathByBuildIndex(i);
+            levels.Add(System.IO.Path.GetFileNameWithoutExtension(path));
+        }
     }
 
     // Load the game state from memory. If no load found, create a default one.
