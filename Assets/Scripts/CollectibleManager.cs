@@ -46,4 +46,7 @@ public class CollectibleManager : MonoBehaviour
     {
         nbCollectibleAcquired++;
     }
+
+    // Get the number of collectedCollectible
+    public int GetNbCollectibleAcquired() {return nbCollectibleAcquired;}
 }

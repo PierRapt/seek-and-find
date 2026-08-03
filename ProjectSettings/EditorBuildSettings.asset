@@ -9,9 +9,15 @@ EditorBuildSettings:
     path: Assets/Scenes/MainMenu.unity
     guid: 25c39e4d9399df14aa2f5b2ce12a4ed5
   - enabled: 1
+    path: Assets/Scenes/Tuto 1.unity
+    guid: dc90df781145d6d4188b9501623e6fa4
+  - enabled: 1
+    path: Assets/Scenes/Level 1.unity
+    guid: 9fc0d4010bbf28b4594072e72b8655ab
+  - enabled: 1
     path: Assets/Scenes/SampleScene.unity
     guid: 5b62ad9f4fe99b84f8fd4325c7344011
   - enabled: 1
-    path: Assets/Scenes/Niveau 1.unity
-    guid: 9fc0d4010bbf28b4594072e72b8655ab
+    path: Assets/Scenes/Niveau 10.unity
+    guid: 809c8d75e5e46cd48ac0ddd6df9e5787
   m_configObjects: {}

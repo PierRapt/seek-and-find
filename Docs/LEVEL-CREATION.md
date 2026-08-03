@@ -39,3 +39,7 @@ Open the prefab root you just renamed. In the `Level Selection` add the level sc
 In the prefab root you just renamed, go into `Button/Text (TMP)`. In the **Text Input**, put the level name you want to be displayed on screen.
 
 Select the prefab root you just renamed. Move it on the screen so it have a nice place.
+
+## Make a tuto
+
+If your created level is a tutorial, go into your new scene. In the hierarchy, go into `Level_Basis/TutoManager`. Here, add elements in **Tuto Texts**. They are the texts displayed during the level, when a certain amount of collectible has been collected.
