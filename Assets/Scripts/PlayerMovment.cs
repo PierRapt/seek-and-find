@@ -26,6 +26,7 @@ public class PlayerMovment : MonoBehaviour
     {
         float move = 0f;
         float turn = 0f;
+        bool jump = false;
 
         if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.Z))
             move = 1f;
@@ -40,8 +41,10 @@ public class PlayerMovment : MonoBehaviour
             turn = -1f;
         
         if (Input.GetKeyDown(KeyCode.Space) && PlayerState.Instance != null && !PlayerState.Instance.isJumping)
+        {            
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
-
+            jump = true;
+        }
         rb.MovePosition(
             rb.position +
             transform.right * move * movementSpeed * Time.fixedDeltaTime
@@ -51,5 +54,12 @@ public class PlayerMovment : MonoBehaviour
             rb.rotation *
             Quaternion.Euler(0f, turn * rotationSpeed * Time.fixedDeltaTime, 0f)
         );
+
+        // Play sound
+        if (PlayerSoundManager.Instance == null) return;
+        if (!jump && (move != 0f || turn != 0f))
+            PlayerSoundManager.Instance.Walk();
+        else
+            PlayerSoundManager.Instance.StopWalk();
     }
 }
