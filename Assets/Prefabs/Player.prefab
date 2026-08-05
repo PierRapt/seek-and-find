@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 593722342799283897}
   - component: {fileID: 2547389274355906442}
   m_Layer: 0
-  m_Name: Sound Manager
+  m_Name: Player Sound Manager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -42,11 +42,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 1003808335770570098}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c56b8869f512ca34fb1f63a831662e15, type: 3}
+  m_Script: {fileID: 11500000, guid: c17a5bb949c71614fa4fff3165a768dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   audioSource: {fileID: 2547389274355906442}
-  walk: {fileID: 8300000, guid: b2c305fdeefa5194eaa2c69a95a9ae77, type: 3}
+  walk: {fileID: 8300000, guid: 69a1cba5022b43b478202d9b934c61bb, type: 3}
+  jump: {fileID: 8300000, guid: ac5035387a2579145b52290748b06c5f, type: 3}
+  fall: {fileID: 8300000, guid: b662731f964d624449b092d4198147de, type: 3}
 --- !u!82 &2547389274355906442
 AudioSource:
   m_ObjectHideFlags: 0
@@ -561,7 +563,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5090488065096122078}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d635410ffabf8a949bf00d58cd49b09e, type: 3}
+  m_Script: {fileID: 11500000, guid: 390a436f02e802443a2e9347d1171ab9, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   IgnoreColliders:
@@ -700,7 +702,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5090488066147491635}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1eca00feed2c66b48a3d6ffd357b3874, type: 3}
+  m_Script: {fileID: 11500000, guid: ed00997fef6fcc246974fe08bcaae947, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   isJumping: 0
@@ -713,7 +715,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5090488066147491635}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: bc58edb33f96c2d45851ebec855e5473, type: 3}
+  m_Script: {fileID: 11500000, guid: 4774233adcc9df848b649eb617bc661e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   movementSpeed: 5

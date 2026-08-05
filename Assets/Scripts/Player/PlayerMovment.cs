@@ -10,6 +10,10 @@ public class PlayerMovment : MonoBehaviour
 
     private Rigidbody rb;
 
+    private float move = 0f;
+    private float turn = 0f;
+    private bool jump = false;
+
     // Start is called before the first frame update
     void Start()
     {
@@ -24,9 +28,9 @@ public class PlayerMovment : MonoBehaviour
 
     void FixedUpdate()
     {
-        float move = 0f;
-        float turn = 0f;
-        bool jump = false;
+        move = 0f;
+        turn = 0f;
+        jump = false;
 
         if (Input.GetKey(KeyCode.UpArrow) || Input.GetKey(KeyCode.Z))
             move = 1f;
@@ -55,11 +59,24 @@ public class PlayerMovment : MonoBehaviour
             Quaternion.Euler(0f, turn * rotationSpeed * Time.fixedDeltaTime, 0f)
         );
 
-        // Play sound
+        PlaySounds();
+    }
+
+    // Play the sounds for walking and jumping
+    private void PlaySounds()
+    {
         if (PlayerSoundManager.Instance == null) return;
+
+        // Walk sound
         if (!jump && (move != 0f || turn != 0f))
             PlayerSoundManager.Instance.Walk();
         else
             PlayerSoundManager.Instance.StopWalk();
+
+        // Jump sound
+        if (jump)
+        {
+            PlayerSoundManager.Instance.Jump();
+        }
     }
 }

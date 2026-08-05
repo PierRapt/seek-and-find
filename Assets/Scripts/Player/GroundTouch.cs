@@ -26,9 +26,10 @@ public class GroundTouch : MonoBehaviour
                 return;
         }
 
-        if (PlayerState.Instance != null)
+        if (PlayerState.Instance != null && PlayerState.Instance.isJumping == true)
         {
             PlayerState.Instance.isJumping = false;
+            PlayGroundTouchSound();
         }
     }
 
@@ -40,9 +41,17 @@ public class GroundTouch : MonoBehaviour
                 return;
         }
 
-        if (PlayerState.Instance != null)
+        if (PlayerState.Instance != null && PlayerState.Instance.isJumping == false)
         {
             PlayerState.Instance.isJumping = true;
         }
+    }
+
+    // Play the sound when the player is touching the ground
+    private void PlayGroundTouchSound()
+    {
+        if (PlayerSoundManager.Instance == null) return;
+
+        PlayerSoundManager.Instance.Fall();
     }
 }
