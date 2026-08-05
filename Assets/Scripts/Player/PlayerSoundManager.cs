@@ -25,6 +25,18 @@ public class PlayerSoundManager : MonoBehaviour
         }
 
         Instance = this;
+
+        if (audioSource == null)
+            Debug.LogError("No audioSource instance for collectible");
+
+        if (walk == null)
+            Debug.LogError("No walk sound instance for collectible");
+
+        if (jump == null)
+            Debug.LogError("No jump sound instance for collectible");
+
+        if (fall == null)
+            Debug.LogError("No fall sound instance for collectible");
     }
 
     // Start is called before the first frame update
@@ -42,6 +54,8 @@ public class PlayerSoundManager : MonoBehaviour
     // Play the walk sound
     public void Walk()
     {
+        if (audioSource == null || walk == null) return;
+        
         // If a sound for walking is already playing, return
         if (audioSource.isPlaying && isWalking) return;
 
@@ -53,6 +67,8 @@ public class PlayerSoundManager : MonoBehaviour
     // Stop playing the walk sound
     public void StopWalk()
     {
+        if (audioSource == null || walk == null) return;
+
         // The walking sound need to be played
         if (!audioSource.isPlaying || !isWalking) return;
 
@@ -64,6 +80,8 @@ public class PlayerSoundManager : MonoBehaviour
     // Play the jump sound
     public void Jump()
     {
+        if (audioSource == null || jump == null) return;
+
         // If a sound for jumping is already playing, return
         if (audioSource.isPlaying && isJumping) return;
 
@@ -75,6 +93,8 @@ public class PlayerSoundManager : MonoBehaviour
     // Stop playing the jump sound
     public void StopJump()
     {
+        if (audioSource == null || jump == null) return;
+
         // The jump sound need to be played
         if (!audioSource.isPlaying || !isJumping) return;
 
@@ -86,6 +106,8 @@ public class PlayerSoundManager : MonoBehaviour
     // Play the fall sound
     public void Fall()
     {
+        if (audioSource == null || fall == null) return;
+
         // If a sound for falling is already playing, return
         if (audioSource.isPlaying && isFalling) return;
 
@@ -97,6 +119,8 @@ public class PlayerSoundManager : MonoBehaviour
     // Stop playing the fall sound
     public void StopFalling()
     {
+        if (audioSource == null || fall == null) return;
+
         // The fall sound need to be played
         if (!audioSource.isPlaying || !isFalling) return;
 
