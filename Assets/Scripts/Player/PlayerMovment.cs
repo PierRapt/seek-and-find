@@ -23,7 +23,7 @@ public class PlayerMovment : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
     void FixedUpdate()
@@ -43,9 +43,9 @@ public class PlayerMovment : MonoBehaviour
 
         if (Input.GetKey(KeyCode.LeftArrow) || Input.GetKey(KeyCode.Q))
             turn = -1f;
-        
+
         if (Input.GetKeyDown(KeyCode.Space) && PlayerState.Instance != null && !PlayerState.Instance.isJumping)
-        {            
+        {
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             jump = true;
         }
@@ -65,18 +65,18 @@ public class PlayerMovment : MonoBehaviour
     // Play the sounds for walking and jumping
     private void PlaySounds()
     {
-        if (PlayerSoundManager.Instance == null) return;
+        if (PlayerUI.Instance == null) return;
 
         // Walk sound
         if (!jump && (move != 0f || turn != 0f))
-            PlayerSoundManager.Instance.Walk();
+            PlayerUI.Instance.Walk();
         else
-            PlayerSoundManager.Instance.StopWalk();
+            PlayerUI.Instance.StopWalk();
 
         // Jump sound
         if (jump)
         {
-            PlayerSoundManager.Instance.Jump();
+            PlayerUI.Instance.Jump();
         }
     }
 }

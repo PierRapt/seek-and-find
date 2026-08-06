@@ -9,13 +9,13 @@ public class GroundTouch : MonoBehaviour
     // Start is called before the first frame update
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 
     void OnTriggerStay(Collider other)
@@ -50,8 +50,8 @@ public class GroundTouch : MonoBehaviour
     // Play the sound when the player is touching the ground
     private void PlayGroundTouchSound()
     {
-        if (PlayerSoundManager.Instance == null) return;
+        if (PlayerUI.Instance == null) return;
 
-        PlayerSoundManager.Instance.Fall();
+        PlayerUI.Instance.Fall();
     }
 }

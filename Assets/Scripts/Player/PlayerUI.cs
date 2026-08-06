@@ -2,9 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class PlayerSoundManager : MonoBehaviour
+public class PlayerUI : MonoBehaviour
 {
-    public static PlayerSoundManager Instance { get; private set; }
+    public static PlayerUI Instance { get; private set; }
+
+    [SerializeField] private Animator playerAnimator;
 
     [SerializeField] private AudioSource audioSource;
 
@@ -27,35 +29,80 @@ public class PlayerSoundManager : MonoBehaviour
         Instance = this;
 
         if (audioSource == null)
-            Debug.LogError("No audioSource instance for collectible");
+            Debug.LogError("No audioSource instance for player");
 
         if (walk == null)
-            Debug.LogError("No walk sound instance for collectible");
+            Debug.LogError("No walk sound instance for player");
 
         if (jump == null)
-            Debug.LogError("No jump sound instance for collectible");
+            Debug.LogError("No jump sound instance for player");
 
         if (fall == null)
-            Debug.LogError("No fall sound instance for collectible");
+            Debug.LogError("No fall sound instance for player");
+
+        if (playerAnimator == null)
+            Debug.LogError("No playerAnimator instance for player");
     }
 
     // Start is called before the first frame update
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
     void Update()
     {
-        
+
+    }
+
+    // Play the walk sound and animation
+    public void Walk()
+    {
+        WalkSound();
+        SetAnimationRun(true);
+    }
+
+    // Stop playing the walk sound and animation
+    public void StopWalk()
+    {
+        StopWalkSound();
+        SetAnimationRun(false);
+    }
+
+    // Play the jump sound and animation
+    public void Jump()
+    {
+        JumpSound();
+        SetAnimationJump(true);
+    }
+
+    // Stop playing the jump sound and animation
+    public void StopJump()
+    {
+        StopJumpSound();
+        SetAnimationJump(false);
+    }
+
+    // Play the fall sound and animation
+    public void Fall()
+    {
+        FallSound();
+        SetAnimationFall(true);
+    }
+
+    // Stop playing the fall sound and animation
+    public void StopFall()
+    {
+        StopFallSound();
+        SetAnimationFall(false);
     }
 
     // Play the walk sound
-    public void Walk()
+    public void WalkSound()
     {
         if (audioSource == null || walk == null) return;
-        
+
         // If a sound for walking is already playing, return
         if (audioSource.isPlaying && isWalking) return;
 
@@ -65,7 +112,7 @@ public class PlayerSoundManager : MonoBehaviour
     }
 
     // Stop playing the walk sound
-    public void StopWalk()
+    public void StopWalkSound()
     {
         if (audioSource == null || walk == null) return;
 
@@ -78,7 +125,7 @@ public class PlayerSoundManager : MonoBehaviour
     }
 
     // Play the jump sound
-    public void Jump()
+    public void JumpSound()
     {
         if (audioSource == null || jump == null) return;
 
@@ -91,7 +138,7 @@ public class PlayerSoundManager : MonoBehaviour
     }
 
     // Stop playing the jump sound
-    public void StopJump()
+    public void StopJumpSound()
     {
         if (audioSource == null || jump == null) return;
 
@@ -103,8 +150,8 @@ public class PlayerSoundManager : MonoBehaviour
         audioSource.Stop();
     }
 
-    // Play the fall sound
-    public void Fall()
+    // Play the fall
+    public void FallSound()
     {
         if (audioSource == null || fall == null) return;
 
@@ -116,8 +163,8 @@ public class PlayerSoundManager : MonoBehaviour
         audioSource.Play();
     }
 
-    // Stop playing the fall sound
-    public void StopFalling()
+    // Stop playing the fall
+    public void StopFallSound()
     {
         if (audioSource == null || fall == null) return;
 
@@ -127,5 +174,27 @@ public class PlayerSoundManager : MonoBehaviour
         isFalling = false;
         audioSource.clip = null;
         audioSource.Stop();
+    }
+
+    // Set the jump animation variable to the one given
+    private void SetAnimationJump(bool value)
+    {
+        if (!value || playerAnimator == null) return;
+        playerAnimator.Play("Player_Jump");
+    }
+
+    // Set the fall animation variable to the one given
+    private void SetAnimationFall(bool value)
+    {
+        if (!value || playerAnimator == null) return;
+        playerAnimator.Play("Player_Fall");
+    }
+
+    // Set the run animation variable to the one given
+    private void SetAnimationRun(bool val)
+    {
+        if (playerAnimator == null) return;
+        Debug.Log($"Is running : {val}");
+        playerAnimator.SetBool("IsRunning", val);
     }
 }
