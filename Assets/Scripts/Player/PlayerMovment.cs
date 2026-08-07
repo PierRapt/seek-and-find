@@ -43,27 +43,29 @@ public class PlayerMovment : MonoBehaviour
 
     void FixedUpdate()
     {
-        // No instable x and z velocity, only along y. We want to keep the y velocity for jumps, 
-        // but no higher than the jump force 
-        if (rb.velocity.y > jumpForce)
-            rb.velocity = Vector3.zero;
+        // Sometimes angular velocity is instable.
         rb.angularVelocity = Vector3.zero;
 
-        rb.MovePosition(
-            rb.position +
-            transform.right * move * movementSpeed * Time.fixedDeltaTime
-        );
-
-        rb.MoveRotation(
-            rb.rotation *
-            Quaternion.Euler(0f, turn * rotationSpeed * Time.fixedDeltaTime, 0f)
-        );
-
         if (jump)
+        {
+            // keep current vertical velocity reset to ensure consistent jump impulse
+            rb.velocity = new Vector3(rb.velocity.x, 0f, rb.velocity.z);
             rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
+        }
+        else
+        {
+            rb.MovePosition(
+                rb.position +
+                transform.right * move * movementSpeed * Time.fixedDeltaTime
+            );
+
+            rb.MoveRotation(
+                rb.rotation *
+                Quaternion.Euler(0f, turn * rotationSpeed * Time.fixedDeltaTime, 0f)
+            );
+        }
 
         PlaySounds();
-
         move = 0f;
         turn = 0f;
         jump = false;
