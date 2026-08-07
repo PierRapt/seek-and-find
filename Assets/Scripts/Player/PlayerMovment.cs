@@ -37,13 +37,18 @@ public class PlayerMovment : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Space) && PlayerState.Instance != null && !PlayerState.Instance.isJumping)
         {
-            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
             jump = true;
         }
     }
 
     void FixedUpdate()
     {
+        // No instable x and z velocity, only along y. We want to keep the y velocity for jumps, 
+        // but no higher than the jump force 
+        if (rb.velocity.y > jumpForce)
+            rb.velocity = Vector3.zero;
+        rb.angularVelocity = Vector3.zero;
+
         rb.MovePosition(
             rb.position +
             transform.right * move * movementSpeed * Time.fixedDeltaTime
@@ -53,6 +58,9 @@ public class PlayerMovment : MonoBehaviour
             rb.rotation *
             Quaternion.Euler(0f, turn * rotationSpeed * Time.fixedDeltaTime, 0f)
         );
+
+        if (jump)
+            rb.AddForce(Vector3.up * jumpForce, ForceMode.Impulse);
 
         PlaySounds();
 
