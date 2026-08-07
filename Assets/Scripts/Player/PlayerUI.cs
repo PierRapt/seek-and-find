@@ -194,7 +194,6 @@ public class PlayerUI : MonoBehaviour
     private void SetAnimationRun(bool val)
     {
         if (playerAnimator == null) return;
-        Debug.Log($"Is running : {val}");
         playerAnimator.SetBool("IsRunning", val);
     }
 }

@@ -2072,6 +2072,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 593722342799283897, guid: f28d34e547ed3ad42871f3d02d3c78e3, type: 3}
+      propertyPath: playerAnimator
+      value: 
+      objectReference: {fileID: 0}
     - target: {fileID: 4458766612200910919, guid: f28d34e547ed3ad42871f3d02d3c78e3, type: 3}
       propertyPath: m_Controller
       value: 
@@ -2128,7 +2132,8 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    m_RemovedComponents:
+    - {fileID: 4458766612200910919, guid: f28d34e547ed3ad42871f3d02d3c78e3, type: 3}
   m_SourcePrefab: {fileID: 100100000, guid: f28d34e547ed3ad42871f3d02d3c78e3, type: 3}
 --- !u!1 &1767347962
 GameObject:
